@@ -1,0 +1,30 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model items {
+  id             Int      @id @default(autoincrement())
+  titulo         String   @db.VarChar(150)
+  director       String?  @db.VarChar(150)
+  anio           Int?
+  genero         String?  @db.VarChar(80)
+  descripcion    String?
+  foto           Bytes?
+  foto_mime_type String?  @db.VarChar(100)
+  created_at     DateTime @default(now()) @db.Timestamptz(6)
+  updated_at     DateTime @default(now()) @db.Timestamptz(6)
+
+  @@index([titulo])
+}
+
+model users {
+  id            Int      @id @default(autoincrement())
+  email         String   @unique @db.VarChar(254)
+  password_hash String   @db.VarChar(255)
+  created_at    DateTime @default(now()) @db.Timestamptz(6)
+}
